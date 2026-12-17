@@ -17,7 +17,8 @@ while True:
     print("\n--- To-Do List ---")
     print("1. Add Task")
     print("2. View Tasks")
-    print("3. Exit")
+    print("3.Delete Task")
+    print("4. Exit")
 
     choice = input("Choose an option (1-3): ")
 
@@ -28,7 +29,7 @@ while True:
         new_task = {
             "title": title,
             "priority": priority,
-            "status": pending
+            "done":False
         }
 
         tasks = load_tasks()
@@ -45,8 +46,22 @@ while True:
             for i, task in enumerate(tasks, start=1):
                 status = "Done" if task["done"] else "Pending"
                 print(f"{i}. {task['title']} | Priority: {task['priority']} | [{status}]")
-
+    
     elif choice == "3":
+        tasks = load_tasks()
+        title = input("Enter task to delete: ")
+
+        for task in tasks:
+            if task["title"] == title:
+                tasks.remove(task)
+                save_tasks(tasks)
+                print("Task deleted successfully!")
+                break
+        else:
+            print("Task not found.")
+        
+                
+    elif choice == "4":
         print("Goodbye!")
         break
 
